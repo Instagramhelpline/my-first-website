@@ -3,14 +3,13 @@ const userInput = document.getElementById("userInput");
 const messages = document.getElementById("messages");
 const newChat = document.getElementById("newChat");
 
-// Add message to chat
+let chatHistory = [];
+
 function addMessage(text, sender) {
 
     const welcome = document.querySelector(".welcome");
 
-    if (welcome) {
-        welcome.remove();
-    }
+    if (welcome) welcome.remove();
 
     const message = document.createElement("div");
 
@@ -20,27 +19,68 @@ function addMessage(text, sender) {
     messages.appendChild(message);
 
     messages.scrollTop = messages.scrollHeight;
+
+    return message;
 }
 
-// Send message
 async function sendMessage() {
 
     const text = userInput.value.trim();
 
-    if (text === "") return;
+    if (!text || sendBtn.disabled) return;
 
     addMessage(text, "user");
 
     userInput.value = "";
 
-    addMessage("Mitra AI is thinking...", "bot");
+    sendBtn.disabled = true;
+
+    const loading = addMessage("Mitra AI is thinking...", "bot");
+
+    try {
+
+        const response = await fetch("/.netlify/functions/chat", {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify({
+                message: text,
+                history: chatHistory
+            })
+
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.error || "Something went wrong");
+        }
+
+        loading.textContent = data.reply;
+
+        chatHistory.push(
+            { role: "user", parts: [{ text: text }] },
+            { role: "model", parts: [{ text: data.reply }] }
+        );
+
+    } catch (error) {
+
+        loading.textContent = "Error: " + error.message;
+
+    }
+
+    sendBtn.disabled = false;
+
+    userInput.focus();
 }
 
-// Button click
 sendBtn.addEventListener("click", sendMessage);
 
-// Enter key
-userInput.addEventListener("keypress", function(event) {
+userInput.addEventListener("keydown", function(event) {
 
     if (event.key === "Enter") {
         sendMessage();
@@ -48,7 +88,6 @@ userInput.addEventListener("keypress", function(event) {
 
 });
 
-// New chat
 newChat.addEventListener("click", function() {
 
     messages.innerHTML = `
@@ -58,5 +97,7 @@ newChat.addEventListener("click", function() {
             <p>Your personal AI assistant. Ask me anything!</p>
         </div>
     `;
+
+    chatHistory = [];
 
 });
