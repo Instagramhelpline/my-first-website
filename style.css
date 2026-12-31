@@ -160,6 +160,7 @@ body {
         padding: 20px;
     }
 
+
     .input-area {
         width: 92%;
     }
@@ -167,4 +168,30 @@ body {
     .welcome {
         margin-top: 100px;
     }
+}
+/* Chat Messages */
+
+.message {
+    padding: 14px 18px;
+    margin-bottom: 20px;
+    border-radius: 15px;
+    max-width: 80%;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.message.user {
+    background: #343541;
+    margin-left: auto;
+}
+
+.message.bot {
+    background: #2a2a2a;
+    margin-right: auto;
+    border: 1px solid #444;
+}
+
+.message.bot:last-child {
+    color: #10a37f;
 }
