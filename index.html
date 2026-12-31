@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Mitra AI - Your AI Assistant</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="app">
+
+        <!-- Sidebar -->
+
+        <aside class="sidebar">
+
+            <h2>🤖 Mitra AI</h2>
+
+            <button id="newChat">+ New Chat</button>
+
+            <div class="history">
+                <h3>Recent Chats</h3>
+                <p>No conversations yet</p>
+            </div>
+
+            <div class="profile">
+                <p>👤 My Account</p>
+            </div>
+
+        </aside>
+
+
+        <!-- Main Chat Area -->
+
+        <main class="chat-area">
+
+            <header class="header">
+                <h2>Mitra AI</h2>
+                <span>Your Intelligent Assistant</span>
+            </header>
+
+
+            <div class="messages" id="messages">
+
+                <div class="welcome">
+
+                    <h1>Hello! 👋</h1>
+
+                    <h2>I'm Mitra AI</h2>
+
+                    <p>
+                        Your personal AI assistant.
+                        Ask me anything!
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- Message Input -->
+
+            <div class="input-area">
+
+                <input
+                    type="text"
+                    id="userInput"
+                    placeholder="Ask Mitra anything..."
+                >
+
+                <button id="sendBtn">➤</button>
+
+            </div>
+
+            <p class="footer">
+                Mitra AI can make mistakes. Verify important information.
+            </p>
+
+        </main>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
